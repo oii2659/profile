@@ -1,6 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
 import fs from 'node:fs/promises'
-import source from '../../src/data/resume.json' with { type: 'json' }
+import storedSource from '../../src/data/resume.json' with { type: 'json' }
+import { validateResume } from '../../supabase/functions/_shared/resume'
+const source = validateResume(storedSource)
 
 const initialSha = 'a'.repeat(40)
 const owner = '00000000-0000-4000-8000-000000000001'
@@ -22,10 +24,12 @@ async function setup(page: Page, authorized = true) {
     const url = new URL(request.url())
     const method = request.method()
     if (method === 'OPTIONS') return route.fulfill({ status: 204 })
-    if (url.pathname === '/auth/v1/token') return route.fulfill({ json: {
-      access_token: token, refresh_token: 'test-refresh', expires_in: 3600, expires_at: Math.floor(Date.now()/1000)+3600, token_type: 'bearer',
-      user: { id: owner, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' },
-    } })
+    if (url.pathname === '/auth/v1/token') return route.fulfill({
+      json: {
+        access_token: token, refresh_token: 'test-refresh', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, token_type: 'bearer',
+        user: { id: owner, aud: 'authenticated', role: 'authenticated', email: 'owner@example.com', app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' },
+      }
+    })
     if (url.pathname === '/auth/v1/logout') return route.fulfill({ status: 204 })
     if (url.pathname === '/rest/v1/rpc/is_site_admin') return route.fulfill({ json: authorized })
     if (url.pathname === '/functions/v1/resume-source') {
@@ -48,10 +52,10 @@ async function setup(page: Page, authorized = true) {
       const hidden = url.searchParams.get('hidden')
       const isOwner = request.headers().authorization === 'Bearer ' + token
       const rows = state.messages.filter(row => (isOwner || !row.hidden) && (!hidden || row.hidden === (hidden === 'eq.true'))).slice(0, Number(url.searchParams.get('limit') || 100))
-      return route.fulfill({ json: rows, headers: { 'content-range': '0-' + (rows.length-1) + '/' + rows.length } })
+      return route.fulfill({ json: rows, headers: { 'content-range': '0-' + (rows.length - 1) + '/' + rows.length } })
     }
     if (url.pathname === '/rest/v1/rpc/record_page_view') { state.visits.push(request.postDataJSON()); return route.fulfill({ status: 204 }) }
-    if (url.pathname === '/rest/v1/rpc/admin_visit_summary') return route.fulfill({ json: { since: '2026-10-24T00:00:00+08:00', views: 126, sessions: 83, today: 24, daily: [8, 12, 21, 16, 18, 27, 24].map((views, i) => ({ date: '2026-10-' + (24+i), views })), sources: [{ host: 'github.com', views: 72 }, { host: '', views: 54 }] } })
+    if (url.pathname === '/rest/v1/rpc/admin_visit_summary') return route.fulfill({ json: { since: '2026-10-24T00:00:00+08:00', views: 126, sessions: 83, today: 24, daily: [8, 12, 21, 16, 18, 27, 24].map((views, i) => ({ date: '2026-10-' + (24 + i), views })), sources: [{ host: 'github.com', views: 72 }, { host: '', views: 54 }] } })
     if (url.pathname === '/rest/v1/page_views') return route.fulfill({ json: [{ id: 1, created_at: '2026-10-30T01:00:00Z', page_path: '/profile/', referrer_host: 'github.com', device_type: 'desktop' }], headers: { 'content-range': '0-0/1' } })
     throw new Error('Unhandled test request: ' + method + ' ' + url.pathname)
   })
@@ -68,7 +72,7 @@ test('public resume preserves content, print layout and minimal anonymous analyt
   const state = await setup(page)
   await page.goto('/')
   await expect(page.locator('article.page')).toHaveCount(2)
-  for (let i=0; i<2; i++) {
+  for (let i = 0; i < 2; i++) {
     const actual = await page.locator('.print-resume .resume-content').nth(i).textContent()
     const expected = await page.evaluate(html => new DOMParser().parseFromString(html, 'text/html').body.textContent, source.pages[i]!.html)
     expect(actual!.replace(/\s/g, '')).toBe(expected!.replace(/\s/g, ''))
@@ -176,7 +180,11 @@ test('reading layout navigates without recording extra visits and fits small scr
   await expect(page.locator('.scan-overview')).not.toContainText('竞赛经历')
   await expect(page.locator('.scan-overview')).not.toContainText('修读课程')
   await expect(page.locator('.scan-overview details')).toHaveCount(0)
-  await expect(page.locator('.portrait')).toHaveCount(0)
+  const overview = await page.locator('.scan-overview').boundingBox()
+  const education = await page.locator('.resume-education').boundingBox()
+  expect(education!.y).toBe(overview!.y)
+  expect(education!.x).toBeGreaterThan(overview!.x)
+  await expect(page.locator('.profile-information')).toContainText('性别女')
   await expect(page.getByRole('navigation', { name: '简历操作' }).getByRole('button', { name: '留言', exact: true })).toHaveCount(0)
   await expect(page.locator('#guestbook')).toHaveCount(0)
   expect(state.visits).toHaveLength(1)
@@ -205,7 +213,7 @@ test('old public links become clean URLs while admin routing remains available',
   await expect(page).toHaveURL('http://127.0.0.1:5180/admin')
 })
 
-test('mobile first visit stays readable with unavailable fonts and desktop keeps two columns', async ({ page }) => {
+test('the reading view adapts its columns at each width with unavailable fonts', async ({ page }) => {
   const state = await setup(page)
   await page.route(/\.(?:woff2?|ttf)(?:\?.*)?$/, route => route.abort())
   await page.setViewportSize({ width: 390, height: 844 })
@@ -219,6 +227,9 @@ test('mobile first visit stays readable with unavailable fonts and desktop keeps
     const columns = await page.locator('.resume-columns').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)
     expect(columns).toBe(width <= 820 ? 1 : 2)
     if (width <= 820) {
+      const education = await page.locator('.resume-education').boundingBox()
+      const experience = await page.locator('.scan-experience').boundingBox()
+      expect(education!.y).toBeLessThan(experience!.y)
       await expect(page.locator('.mobile-contact .contact-value').first()).toHaveText(source.profile.email)
       await expect(page.locator('.mobile-contact .contact-value').last()).toHaveText(source.profile.phone)
       for (const value of await page.locator('.mobile-contact .contact-value').all()) {
@@ -226,9 +237,11 @@ test('mobile first visit stays readable with unavailable fonts and desktop keeps
       }
       expect(await page.locator('.scan-teaser').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(15)
       expect((await page.locator('.scan-toggle').first().boundingBox())!.width).toBeGreaterThanOrEqual(44)
-      const watermark = await page.locator('.resume-watermark').boundingBox()
+      const role = page.locator('.scan-role')
+      await expect(role).toHaveText(source.profile.jobIntention)
+      const roleBox = await role.boundingBox()
       const header = await page.locator('.scan-header').boundingBox()
-      expect(watermark!.x + watermark!.width).toBeLessThanOrEqual(header!.x + header!.width)
+      expect(roleBox!.x + roleBox!.width).toBeLessThanOrEqual(header!.x + header!.width)
     }
   }
   await page.setViewportSize({ width: 320, height: 844 })
@@ -294,6 +307,9 @@ test('scan view keeps full content and updates project details from the source',
   await page.goto('/')
   await expect(page.locator('.scan-item[open]')).toHaveCount(0)
   const compactLength = await page.locator('.scan-resume').innerText().then(text => text.length)
+  await expect(page.locator('.scan-outcome').first()).toBeVisible()
+  await expect(page.locator('.scan-outcome').first()).toContainText('实体链接率达到 98.90%')
+  await expect(page.locator('.scan-outcome').nth(1)).toContainText('约 8 秒降至约 3 秒')
   await page.locator('.scan-item').filter({ has: page.locator('summary', { hasText: '春晓服装工序生成系统' }) }).locator('summary').click()
   const evidence = page.locator('.scan-item[open]')
   await expect(evidence).toContainText('98.90%')
@@ -312,8 +328,10 @@ test('scan view keeps full content and updates project details from the source',
   await expect(robot.locator('.scan-detail')).toContainText('约 8 秒降至约 3 秒')
   const fullLength = await page.locator('.scan-resume').innerText().then(text => text.length)
   expect(compactLength).toBeLessThan(fullLength * .5)
-  const circuit = page.locator('.scan-item').filter({ has: page.locator('summary', { hasText: 'Circuit Muse' }) })
-  await expect(circuit.locator('.scan-detail')).toContainText('WebSerial')
+  const circuit = page.locator('.scan-item').filter({ has: page.locator('summary', { hasText: 'CircuitMuse' }) })
+  await expect(circuit.locator('.scan-detail li strong')).toHaveText(['Agent 工作流与人工确认', '结构化输出与多轮识别', '确定性诊断与 MCP 工具', '故障案例检索（RAG）', '元器件可视化交互'])
+  const story = page.locator('.scan-item').filter({ has: page.locator('summary', { hasText: 'Story Weaver' }) })
+  await expect(story.locator('.scan-detail li strong')).toHaveText(['Multi-Agent Runtime', 'Agent State', 'Memory Retrieval', 'World State', 'Event-Driven Architecture'])
   for (const item of await page.locator('.scan-item').all()) await item.locator('summary').click()
   await expect(page.locator('.scan-item[open]')).toHaveCount(0)
   await expect(robot.locator('.scan-teaser')).toBeVisible()
@@ -337,11 +355,12 @@ test('scan view keeps full content and updates project details from the source',
   expect(state.exceptions).toEqual([])
 })
 
-test('skill circles show self-assessments and reveal matching details by mouse and keyboard', async ({ page }) => {
+test('skill rings show self-assessments and reveal matching details by mouse and keyboard', async ({ page }) => {
   const state = await setup(page)
   await page.goto('/')
-  await expect(page.locator('.scan-header img')).toHaveCount(0)
+  await expect(page.locator('.scan-header .profile-portrait')).toBeVisible()
   const skills = page.locator('.skill-item')
+  expect((await skills.nth(0).boundingBox())!.y).toBe((await skills.nth(1).boundingBox())!.y)
   const expected = [
     { title: 'Agent 开发', score: '85%', content: 'LangGraph' },
     { title: 'Agent 系统工程', score: '85%', content: '上下文隔离' },
@@ -351,6 +370,7 @@ test('skill circles show self-assessments and reveal matching details by mouse a
   for (const [index, skill] of expected.entries()) {
     const item = skills.nth(index)
     await expect(item.locator('.skill-score')).toHaveText(skill.score)
+    await expect(item.locator('.skill-ring circle[pathLength]')).toHaveAttribute('stroke-dasharray', skill.score.slice(0, -1) + ' 100')
     await expect(item.locator('summary')).toContainText(skill.title)
     await item.locator('.skill-gauge').click()
     await expect(item.locator('.scan-detail')).toBeVisible()
@@ -401,7 +421,7 @@ test('editing preserves existing content, posts source version, and distinguishe
   expect(state.posted?.expectedSha).toBe(initialSha)
   expect(state.posted?.document.profile.jobIntention).toBe('AI 应用开发与 Agent 系统')
   expect(state.posted?.document.pages[0]!.html).toContain('新增的项目说明。')
-  expect(state.posted?.document.pages[0]!.html).toContain('Circuit Muse')
+  expect(state.posted?.document.pages[0]!.html).toContain('CircuitMuse')
   await expect(page.getByRole('button', { name: '保存并发布', exact: true })).toBeDisabled()
   await page.getByRole('button', { name: '第 2 页', exact: true }).click()
   await expect(page.getByRole('textbox', { name: '简历正文编辑器' })).toContainText('Story')

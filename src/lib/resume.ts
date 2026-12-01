@@ -1,10 +1,31 @@
 import DOMPurify from 'dompurify'
 import qrCodeUrl from '../assets/qrcode.png'
 import source from '../data/resume.json'
-import { resumeClasses, resumeTags, validateResume } from '../../supabase/functions/_shared/resume'
+import { readBlocks } from '../../supabase/functions/_shared/resume-blocks'
+import { resumeClasses, resumeTags, validateResume, type ResumeDocument } from '../../supabase/functions/_shared/resume'
 export type { ResumeDocument, ResumeProfile } from '../../supabase/functions/_shared/resume'
 export { validateResume } from '../../supabase/functions/_shared/resume'
 export const publishedResume = validateResume(source)
+
+export function structuredSource(doc: ResumeDocument) {
+  const pages = doc.pages.map(page => {
+    const root = document.createElement('template')
+    root.innerHTML = page.html
+    return { blocks: readBlocks<Node>(Array.from(root.content.childNodes), {
+      tag: node => node instanceof Element ? node.localName : '#text',
+      attr: (node, key) => node instanceof Element ? node.getAttribute(key) ?? undefined : undefined,
+      children: node => Array.from(node.childNodes),
+      text: node => node.textContent ?? '',
+      outer: node => {
+        if (node instanceof Element) return node.outerHTML
+        const wrapper = document.createElement('div')
+        wrapper.append(node.cloneNode(true))
+        return wrapper.innerHTML
+      },
+    }) }
+  })
+  return { ...doc, schemaVersion: 2, pages }
+}
 
 export function cleanResumeHtml(html: string, renderAssets = false): string {
   const fragment = DOMPurify.sanitize(html, {

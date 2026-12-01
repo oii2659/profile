@@ -2,17 +2,23 @@
   .design-print { padding-bottom: 32px; }
   .design-print-toolbar { gap: 20px; }
   .design-print-toolbar > div:first-child { max-width: 620px; }
-  .design-print-toolbar p { margin: 5px 0 0; color: #61738a; font-size: 12px; }
-  .design-print-toolbar a { white-space: nowrap; color: #356bac; }
+  .design-print-toolbar p { margin: 5px 0 0; color: var(--muted-ink); font-size: 12px; }
+  .design-print-toolbar a { white-space: nowrap; color: var(--accent); }
   .design-print-toolbar .toolbar-actions { flex-wrap: wrap; gap: 10px; }
   .design-print-toolbar .export-error { color: #a32929; }
   .design-print.is-image-export { --resume-reading-font: 'Microsoft YaHei', 'PingFang SC', sans-serif; }
   .design-print.is-image-export .reading-layout { max-width: none; margin: 0; }
-  .design-print.is-image-export .resume-columns { grid-template-columns: minmax(0, 1fr) 310px; }
   .design-print.is-image-export .scan-resume { border-radius: 0; box-shadow: none; }
 }
 .design-print summary { pointer-events: none; }
-.design-print .scan-toggle, .design-print .skill-hint { display: none; }
+.design-print .scan-toggle, .design-print .skill-hint > span { display: none; }
+.design-print .scan-section { display: block; }
+.design-print .scan-section > h2 { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.design-print .skill-item[open] .skill-tools { display: none; }
+.design-print .skill-item[open] .skill-gauge { grid-row: 1; }
+@media screen and (min-width: 821px) {
+  .design-print .resume-columns { grid-template-columns: minmax(0, 1fr) 30%; gap: 32px; }
+}
 @media print {
   @page {
     size: A4;
@@ -29,15 +35,17 @@
   .design-print { background: #fff; padding: 0; min-height: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .design-print .toolbar { display: none; }
   .design-print .reading-layout { max-width: none; margin: 0; }
-  .design-print .scan-resume { display: block; overflow: visible; border: 0; border-radius: 0; box-shadow: none; }
-  .design-print .scan-header { min-height: 0; padding: 19mm 8mm 6mm; break-inside: avoid; }
-  .design-print .resume-watermark { top: -3mm; left: 5mm; font-size: 28mm; }
+  .design-print .scan-resume { display: block; overflow: visible; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .design-print .scan-header { min-height: 0; padding: 0; gap: 0; grid-template-columns: minmax(0, 1fr) 58mm; break-inside: avoid; }
+  .design-print .scan-identity { padding: 5mm 6mm; }
+  .design-print .profile-information { padding: 3mm 1mm 3mm 4mm; }
+  .design-print .mobile-contact > * { font-size: 8.5pt; gap: 5px; }
+  .design-print .scan-role { margin-top: 2mm; font-size: 13pt; }
   .design-print .scan-header h1 { font-size: 25pt; }
   .design-print .scan-intro { font-size: 9pt; }
-  .design-print .header-caption { right: 8mm; bottom: 8mm; font-size: 8pt; }
-  .design-print .resume-columns { grid-template-columns: minmax(0, 1fr) 58mm; align-items: stretch; background: linear-gradient(to left, #edf3fb 0 58mm, #fcfdff 58mm); }
+  .design-print .resume-columns { grid-template-columns: minmax(0, 1fr) 58mm; align-items: stretch; }
   .design-print .resume-main { padding: 6mm 5mm 0 4mm; }
-  .design-print .resume-sidebar { padding: 7mm 5mm; background: transparent; border-left: 1px solid #dce7f5; }
+  .design-print .resume-sidebar { padding: 7mm 5mm; background: transparent; border-left: 1px solid var(--line); }
   .design-print .scan-section + .scan-section { margin-top: 6mm; }
   .design-print .scan-section { padding: 0; border-top: 0; }
   .design-print .scan-section > h2 { flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 3mm; margin: 0 0 3mm; font-size: 11pt; line-height: 1.4; break-inside: avoid; break-after: avoid; }
@@ -50,21 +58,27 @@
   .design-print .resume-content li { margin: 6px 0; }
   .design-print .resume-content p { margin: 6px 0; }
   .design-print .resume-sidebar .scan-detail, .design-print .scan-about, .design-print .profile-details { font-size: 8.5pt; line-height: 1.75; }
-  .design-print .resume-intention > p, .design-print .education-entry, .design-print .education-details { font-size: 9pt; }
-  .design-print .education-heading { gap: 3px 8px; }
+  .design-print .education-entry, .design-print .education-details { font-size: 9pt; }
   .design-print .resume-content .stack, .design-print .github { font-size: 8pt; }
   .design-print .skill-item, .design-print .education-entry, .design-print .profile-information { break-inside: avoid; }
   .design-print .scan-item { break-inside: auto; }
-  .design-print .scan-item > summary { break-after: avoid; break-inside: avoid; }
+  .design-print .scan-item > summary { padding-block: 1.5mm; break-after: avoid; break-inside: avoid; }
+  .design-print .scan-item[open] > summary { margin-bottom: 0; }
+  .design-print .scan-item > .scan-detail { padding-bottom: 2mm; }
   .design-print .scan-detail li { break-inside: avoid; }
   .design-print .scan-detail p { orphans: 3; widows: 3; }
   .design-print .scan-lead { break-after: avoid; }
   .design-print .scan-lead .job-heading { break-inside: avoid; break-after: avoid; }
-  .design-print .skill-options { gap: 4mm; }
-  .design-print .skill-item[open] { padding: 3mm; }
-  .design-print .skill-item[open] .skill-gauge { flex-basis: 12mm; width: 12mm; height: 12mm; }
+  .design-print .skill-options { display: block; margin-top: 2mm; }
+  .design-print .skill-item + .skill-item { margin-top: 3mm; }
+  .design-print .skill-item[open] { border: 0; padding: 0; }
+  .design-print .skill-hint { break-after: avoid; }
+  .design-print summary:focus-visible { outline: none; }
+  .design-print .scan-projects .scan-items { margin: 0; padding: 0; border: 0; }
+  .design-print .scan-projects .scan-item::before { display: none; }
+  .design-print .scan-projects .scan-detail > ul > li { margin-block: 2mm; }
+  .design-print .skill-option { min-height: 0; }
   .design-print .skill-item[open] .skill-score { font-size: 11pt; }
   .design-print .skill-item[open] .scan-item-title { font-size: 9pt; }
-  .design-print .skill-gauge::before { inset: 3px; border-width: 1px; }
   .design-print .scan-item, .design-print .skill-item { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 }

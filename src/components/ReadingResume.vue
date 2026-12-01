@@ -8,7 +8,8 @@ import ReadingSection from './ReadingSection.vue'
 const props = defineProps<{ document: ResumeDocument; expandAll?: boolean }>()
 const model = computed(() => buildReadingResume(props.document))
 const mainSections = computed(() => model.value.sections.filter(section => !['overview', 'skills'].includes(section.kind)))
-const sideSections = computed(() => model.value.sections.filter(section => ['overview', 'skills'].includes(section.kind)))
+const skills = computed(() => model.value.sections.filter(section => section.kind === 'skills'))
+const overview = computed(() => model.value.sections.filter(section => section.kind === 'overview'))
 const root = ref<HTMLElement>()
 const expanded = ref(new Set<string>())
 const visibleItems = computed(() => props.expandAll
@@ -35,41 +36,39 @@ defineExpose({ reveal })
 <template>
   <main ref="root" class="scan-resume" :aria-label="document.profile.name + '个人简历速览'" @click.capture="preventPreviewCollapse">
     <header class="scan-header">
-      <span class="resume-watermark" aria-hidden="true">Personal resume</span>
-      <h1>{{ document.profile.name }}</h1>
-      <p class="scan-intro">{{ model.introduction }}</p>
-      <div class="mobile-contact" aria-label="快捷联系方式">
-        <a :href="'mailto:' + document.profile.email"><ResumeIcon name="mail" /><span class="contact-label">邮箱</span><span class="contact-value">{{ document.profile.email }}</span><span class="contact-arrow" aria-hidden="true">↗</span></a>
-        <a :href="'tel:' + document.profile.phone"><ResumeIcon name="phone" /><span class="contact-label">电话</span><span class="contact-value">{{ document.profile.phone }}</span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+      <div class="scan-identity">
+        <div>
+          <h1>{{ document.profile.name }}</h1>
+          <p id="resume-intention" class="scan-role" aria-label="求职意向">{{ document.profile.jobIntention }}</p>
+        </div>
+        <img class="profile-portrait" src="../assets/portrait.png" :alt="document.profile.name + '的简历照'" width="193" height="263" />
       </div>
-      <span class="header-caption" aria-hidden="true">个人简历</span>
+      <section class="profile-information" aria-labelledby="profile-information">
+        <h2 id="profile-information">基本信息</h2>
+        <div class="mobile-contact">
+          <a :href="'mailto:' + document.profile.email"><ResumeIcon name="mail" /><span class="contact-label">邮箱</span><span class="contact-value">{{ document.profile.email }}</span></a>
+          <a :href="'tel:' + document.profile.phone"><ResumeIcon name="phone" /><span class="contact-label">电话</span><span class="contact-value">{{ document.profile.phone }}</span></a>
+          <div><ResumeIcon name="user" /><span class="contact-label">年龄</span><span>{{ document.profile.age }} 岁</span></div>
+          <div v-if="document.profile.gender"><span class="gender-symbol" aria-hidden="true">{{ { '女': '♀', '男': '♂' }[document.profile.gender] ?? '⚥' }}</span><span>性别</span><span>{{ document.profile.gender }}</span></div>
+        </div>
+      </section>
     </header>
     <div class="resume-columns">
       <div class="resume-main">
-        <section class="scan-section resume-intention" aria-labelledby="resume-intention">
-          <h2 id="resume-intention"><span>求职意向</span></h2>
-          <p><ResumeIcon name="code" />{{ document.profile.jobIntention }}</p>
-        </section>
+        <ReadingSection v-for="section in overview" :key="section.id" :section="section" :expanded="visibleItems" :overview-content="model.overviewContent" @toggle="toggled" />
+        <ReadingSection v-for="section in mainSections" :key="section.id" :section="section" :expanded="visibleItems" @toggle="toggled" />
+      </div>
+      <aside class="resume-sidebar" aria-label="教育背景与专业技能">
         <section class="scan-section resume-education" aria-labelledby="resume-education">
           <h2 id="resume-education"><span>教育背景</span></h2>
           <div class="education-entry">
-            <div class="education-heading"><time>{{ document.education.period }}</time><strong>{{ document.education.school }}</strong></div>
+            <strong>{{ document.education.school }}</strong>
             <p>{{ document.education.degree }}</p>
+            <time>{{ document.education.period }}</time>
             <div v-if="model.educationDetails" class="resume-content education-details" v-html="model.educationDetails" />
           </div>
         </section>
-        <ReadingSection v-for="section in mainSections" :key="section.id" :section="section" :expanded="visibleItems" @toggle="toggled" />
-      </div>
-      <aside class="resume-sidebar" aria-label="个人信息与专业技能">
-        <section class="scan-section profile-information" aria-labelledby="profile-information">
-          <h2 id="profile-information"><span>基本信息</span></h2>
-          <dl class="profile-details">
-            <div><dt><ResumeIcon name="user" /><span class="visually-hidden">年龄</span></dt><dd>{{ document.profile.age }} 岁</dd></div>
-            <div><dt><ResumeIcon name="phone" /><span class="visually-hidden">电话</span></dt><dd><a :href="'tel:' + document.profile.phone">{{ document.profile.phone }}</a></dd></div>
-            <div><dt><ResumeIcon name="mail" /><span class="visually-hidden">邮箱</span></dt><dd><a :href="'mailto:' + document.profile.email">{{ document.profile.email }}</a></dd></div>
-          </dl>
-        </section>
-        <ReadingSection v-for="section in sideSections" :key="section.id" :section="section" :expanded="visibleItems" :overview-content="model.overviewContent" @toggle="toggled" />
+        <ReadingSection v-for="section in skills" :key="section.id" :section="section" :expanded="visibleItems" @toggle="toggled" />
       </aside>
     </div>
   </main>

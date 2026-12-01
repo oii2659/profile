@@ -25,6 +25,9 @@ npm run preview
 ## 编辑
 
 - `src/data/resume.json`：简历正文和个人信息的唯一内容来源，在线后台保存时修改此文件。
+  - 修改姓名、岗位或联系方式时编辑 `profile`，修改学校、学历或就读时间时编辑 `education`。
+  - 两页正文分别存放在 `pages[0].blocks` 和 `pages[1].blocks`。每个段落或列表项独占一块，`children` 中的顺序就是块内的阅读顺序。
+  - 普通文字编辑 `text`。带加粗或链接的文字编辑该段的 `html`。`class: "summary"` 下的首个正文段落是个人介绍。
 - `src/data/skill-proficiency.json`：技能圆环的个人自评百分比，按技能标题对应；新增未评分技能显示展开图标。此文件单独维护，不属于后台正文编辑范围。
 - `src/components/ReadingResume.vue`、`src/components/ReadingSection.vue`、`src/lib/reading.ts`：从正文生成双栏简历、项目流程和可展开详情。
 - `src/components/ResumeView.vue`：打印简历和后台预览。

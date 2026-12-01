@@ -5,6 +5,7 @@ export interface ReadingItem {
   title: string
   date: string
   teaser: string
+  outcome: string
   keywords: string[]
   flow: string[]
   html: string
@@ -69,14 +70,18 @@ export function buildReadingResume(resume: ResumeDocument) {
       const title = text(titleNode).replace(/^参与项目[：:]\s*/, '').replace(/[：:]$/, '') || (kind === 'overview' ? '个人介绍、竞赛与课程' : '补充说明')
       const description = [...content.querySelectorAll('p')].find(p => !p.closest('li') && !p.matches('.project-label, .stack, .github, .responsibilities, .core-label'))
       const labels = [...content.querySelectorAll('li strong')].map(el => text(el)).filter(value => /[：:]$/.test(value)).slice(0, 3).map(value => value.replace(/[：:]$/, ''))
-      const teaser = kind === 'skills' ? '' : shorten(description ? text(description).replace(/^项目(?:描述|背景)[：:]\s*/, '') : labels.join(' · ') || text(content.querySelector('li')).split('。')[0] || '', 80)
+      const preview = description?.cloneNode(true) as HTMLElement | undefined
+      const last = preview?.lastChild
+      const outcome = last instanceof HTMLElement && last.matches('strong, b') && /[。！？]$/.test(text(last)) ? text(last) : ''
+      if (outcome) last?.remove()
+      const teaser = kind === 'skills' ? '' : shorten(preview ? text(preview).replace(/^项目(?:描述|背景)[：:]\s*/, '') : labels.join(' · ') || text(content.querySelector('li')).split('。')[0] || '', 100)
       const bodyText = text(content)
       const workflow = bodyText.match(/将([^，。；]+)拆分为独立推理节点/)
       const flow = workflow ? workflow[1]!.split(/、|与/).map(part => part.trim())
         : /Observe\s*→\s*Think\s*→\s*Act/.test(bodyText) ? ['观察 Observe', '思考 Think', '行动 Act'] : []
       return {
         id: `${id}-item-${i + 1}`, title,
-        date: text(heading?.querySelector('time')), teaser,
+        date: text(heading?.querySelector('time')), teaser, outcome,
         keywords: keywordPatterns.flatMap(pattern => bodyText.match(pattern)?.[0] ?? []).slice(0, 5),
         flow: flow.length >= 2 && flow.length <= 5 ? flow : [],
         html: content.innerHTML,
@@ -85,8 +90,6 @@ export function buildReadingResume(resume: ResumeDocument) {
     return section
   })
 
-  const summary = text(root.querySelector('.summary > p'))
-  const introduction = summary.split(/[，；。]/)[0] || resume.profile.jobIntention
   const educationDetails: string[] = []
   const overviewContent: Record<string, string> = {}
   for (const section of sections.filter(section => section.kind === 'overview')) {
@@ -102,5 +105,5 @@ export function buildReadingResume(resume: ResumeDocument) {
       overviewContent[item.id] = content.innerHTML
     }
   }
-  return { sections, introduction, summary, educationDetails: educationDetails.join(''), overviewContent }
+  return { sections, educationDetails: educationDetails.join(''), overviewContent }
 }

@@ -72,7 +72,7 @@ function previewDesign() {
     <dialog ref="printDialog" class="print-dialog" aria-labelledby="print-dialog-title" @click="event => { if (event.target === printDialog) printDialog?.close() }">
       <div class="print-dialog-heading"><h2 id="print-dialog-title">选择打印样式</h2><button type="button" aria-label="关闭打印选项" @click="printDialog?.close()">×</button></div>
       <button class="print-choice" type="button" @click="printResume"><strong>简洁版 · A4 双页</strong><span>紧凑排版，适合投递和黑白打印。</span></button>
-      <button class="print-choice" type="button" @click="previewDesign"><strong>设计版 · 全部展开</strong><span>蓝色双栏样式，完整展示项目与技能。先预览，再打印。</span></button>
+      <button class="print-choice" type="button" @click="previewDesign"><strong>设计版 · 全部展开</strong><span>采用网页配色与双栏排版，可预览、打印或保存长图。</span></button>
     </dialog>
     <div class="reading-layout">
       <div class="reading-column">

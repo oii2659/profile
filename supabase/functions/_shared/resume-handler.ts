@@ -1,8 +1,22 @@
 // @deno-types="npm:@types/sanitize-html@2.16.0"
 import sanitizeHtml from 'npm:sanitize-html@2.17.0'
+import { parseDocument, DomUtils } from 'npm:htmlparser2@8.0.2'
+import { readBlocks } from './resume-blocks.ts'
 import { isSafeLink, resumeClasses, resumeTags, validateResume, type ResumeDocument } from './resume.ts'
 export interface PublishConfig { origins: string[]; repository: string; branch: string; token: string }
 const FILE_PATH = 'src/data/resume.json'
+function structuredSource(doc: ResumeDocument) {
+  const pages = doc.pages.map(page => ({
+    blocks: readBlocks<ReturnType<typeof parseDocument>['children'][number]>(parseDocument(page.html).children, {
+      tag: node => 'name' in node ? node.name : '#text',
+      attr: (node, key) => 'attribs' in node ? node.attribs[key] : undefined,
+      children: node => 'children' in node ? node.children : [],
+      text: node => DomUtils.textContent(node),
+      outer: node => DomUtils.getOuterHTML(node, { encodeEntities: 'utf8' }),
+    }),
+  }))
+  return { ...doc, schemaVersion: 2, pages }
+}
 function normalize(value: unknown): ResumeDocument {
   const doc = validateResume(value)
   doc.pages = doc.pages.map(page => ({
@@ -80,7 +94,7 @@ export function createResumeHandler(
       if (file.sha !== input!.expectedSha) return reply(409, { error: '仓库已有更新，已阻止覆盖。请下载当前草稿，重新加载最新简历后合并修改。' })
       const update = await githubFetch(api, {
         method: 'PUT', headers: { ...gitHeaders, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(12000),
-        body: JSON.stringify({ message: 'Update resume from admin editor', branch: config.branch, sha: input!.expectedSha, content: encode(JSON.stringify(next, null, 2) + '\n') }),
+        body: JSON.stringify({ message: 'Update resume from admin editor', branch: config.branch, sha: input!.expectedSha, content: encode(JSON.stringify(structuredSource(next!), null, 2) + '\n') }),
       })
       if (update.status === 409 || update.status === 422) return reply(409, { error: '版本已变化或分支限制阻止保存，请下载草稿并检查仓库后重试。' })
       if (!update.ok) return reply(502, { error: 'GitHub 未接受提交，请检查凭据是否拥有该仓库的 Contents 写入权限。' })

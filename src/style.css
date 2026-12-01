@@ -105,6 +105,8 @@ a:hover {
   text-align: center;
 }
 
+.paper-portrait { position: absolute; right: 0; bottom: 0; height: 20mm; width: auto; }
+
 .identity-line {
   display: flex;
   justify-content: center;

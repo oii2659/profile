@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "profile": {
     "name": "莫晓诗",
     "age": 22,
+    "gender": "女",
     "phone": "14767911981",
     "email": "2704344268@qq.com",
     "jobIntention": "AI 应用开发、Agent 开发"
@@ -14,10 +15,402 @@
   },
   "pages": [
     {
-      "html": "<section class=\"summary\"><h2><span>个人简历</span></h2><p>聚焦大模型应用开发与多智能体系统构建，做过从 Agent 工作流设计、RAG 记忆、结构化输出到前后端落地的完整项目：基于 LangGraph 的多智能体剧情平台（GitHub 公开）、大模型驱动的电路调试 Agent（论文投稿中）；有 AI 应用实习经历，参与知识图谱 + Qwen 大模型的工序生成系统开发与部署</p><p><strong>竞赛经历：</strong>全国大学生数学建模竞赛（国二）、第十六届蓝桥杯 C/C++程序设计比赛广东省赛区（省二）、连续三年获得创新人才免学费奖学金</p><p><strong>修读课程：</strong>数据结构、操作系统、计算机网络、数据库、大语言模型智能体理论与实践等（均取得 90+）</p></section><section><h2><span>实习经历</span></h2><div class=\"job-heading\"><time>2026.08-2026.10</time><strong>华南虎科技有限公司 | AI 应用实习生</strong></div><section class=\"intern-project\"><p class=\"project-label\"><strong>参与项目：</strong>春晓服装工序生成系统</p><p class=\"project-description\"><strong>项目描述：</strong>面向服装生产场景，对原始工艺语料进行清洗、拆分和知识化处理，并结合知识图谱与大模型能力，辅助生成结构清晰、符合业务规范的服装工序</p><p class=\"responsibilities\"><strong>负责工作：</strong></p><ul><li><p><strong>数据处理与知识建图谱建设：</strong><span>针对服装描述不统一、工艺信息难以直接复用的问题，结合规则词表与 MacBERT 模型提取部位、工艺和上下文，整理特征与工序的对应关系，构建包含 </span><strong><span>2,155 个特征实体</span></strong><span>的知识图谱；通过清洗和匹配优化，实体链接率达到 </span><strong><span>98.90%</span></strong></p></li><li><p><strong>相似款检索与工序生成：</strong><span>结合 BGE 文本向量、关键词及图像特征检索历史款式，根据相似程度复用整款工序或按部位补充调整。在 </span><strong><span>289 款历史测试集</span></strong><span>上，原系统部件命中率达到 </span><strong><span>98.97%</span></strong><span>，工序缺失率为 </span><strong><span>6.23%</span></strong><span>、冗余率为 </span><strong><span>8.25%</span></strong></p></li><li><p><strong>特征遗漏分析与方案改进：</strong><span>针对描述拆分后部分特征丢失的问题，尝试直接将完整特征关联到原始工序，形成可复用的“工序小包”；完成 </span><strong><span>836 款建库和 289 款对照评测</span></strong><span>，分析工序遗漏、冗余及顺序问题。对于文字中未提及的特征，参与图像模型训练探索，尝试识别领型、袖口、压褶等信息，辅助补充描述</span></p></li><li><p><strong>客户数据处理工作台：</strong>考虑客户工艺资料的保密需求，参与搭建千问独立工作台，供客户自主导入和管理业务资料；接入 Qwen 提取服装特征、关联工序，支持人工核对修改、保存审核成果和中断后继续处理，并整理交接资料，方便客户及后续同事持续维护</p></li></ul></section><section class=\"intern-project\"><p class=\"project-label\"><strong>参与项目：</strong>STEMM 智能机器人小程序</p><p class=\"project-description\"><strong>项目描述：</strong>基于 uni-app 开发的陪伴型机器人配套微信小程序，为用户提供机器人相关功能的移动端交互入口</p><p class=\"responsibilities\"><strong>负责工作：</strong></p><ul><li><p>协助完成小程序前端功能开发，根据业务需求实现与调整页面交互，并配合后端完成接口联调及数据展示</p></li><li><p><span>因微信小程序原生直播组件的类目与资质限制，采用 </span>web-view<strong><span> 内嵌 H5 实现监控视频播放</span></strong><span>，复用原页面设计与业务接口，完成 HTTPS 部署及域名接入；通过分析 HLS 分片时长、下载耗时和播放器缓冲，定位长关键帧间隔与多分片缓冲导致的延迟，协同后端将分片缩短至约 1 秒，并优化前端缓冲与直播同步策略，推动监控链路实测端到端延迟由约 8 秒降至约 3 秒</span></p></li></ul></section><section class=\"intern-project\"><p class=\"project-label\"><strong>参与项目：</strong>卓越教育博物馆 unity 交互游戏</p><p class=\"responsibilities\"><strong>负责工作：</strong></p><ul><li><p>参与广州博物馆互动拍照与证书领取系统的维护和优化，负责排查 Unity 客户端与服务器之间的数据同步、二维码领取及打印异常。通过分析现场 Player.log 日志和业务代码，定位接口响应误判、体验结果关联不准确及远程配置覆盖本机打印开关等问题；完善请求响应处理和失败重试机制，引入单次体验唯一标识与文件隔离，结合动态二维码及服务器领取页面，实现本次照片和证书的准确展示，并修复现场打印配置。完成接口回归测试、功能验证及 Windows 客户端打包交付，最终经现场使用确认修复有效，积累了日志分析、接口联调、故障定位与部署交付的实践经验</p></li></ul></section></section><section><h2 class=\"projects-title\"><span>项目经历</span></h2><div class=\"project-heading circuit-heading\"><time>2025.10-2026.09</time><strong>大模型驱动的交互式 Arduino 电路调试助手(Circuit Muse) 【投稿中 代码不公开】</strong></div><p><strong>项目背景：</strong>面向电子信息专业学生构建 AI 电路调试 Agent，将自然语言需求、电路结构分析、故障诊断、知识检索与硬件调试结合，实现从电路生成到故障定位和修复建议的智能辅助</p><p class=\"stack\">技术栈：React | JavaScript | TypeScript | AntV X6 | Monaco Editor | Express | OpenAI API</p><p class=\"core-label\"><strong>核心工作：</strong></p><ul><li><p><strong>Agent Workflow：</strong>设计多阶段电路调试 Agent，将需求解析、电路结构理解、故障分析与修复建议拆分为独立推理节点，通过结构化上下文在节点间传递电路状态</p></li></ul></section><p></p>"
+      "blocks": [
+        {
+          "tag": "section",
+          "class": "summary",
+          "children": [
+            {
+              "tag": "h2",
+              "html": "<span>个人简历</span>"
+            },
+            {
+              "tag": "p",
+              "text": "聚焦大模型应用开发与多智能体系统构建，做过从 Agent 工作流设计、RAG 记忆、结构化输出到前后端落地的完整项目：支持角色记忆与行动裁决的多智能体剧情平台（GitHub 公开）、大模型驱动的电路调试 Agent（论文投稿中）；有 AI 应用实习经历，参与知识图谱 + Qwen 大模型的工序生成系统开发与部署"
+            },
+            {
+              "tag": "p",
+              "html": "<strong>竞赛经历：</strong>全国大学生数学建模竞赛（国二）、第十六届蓝桥杯 C/C++程序设计比赛广东省赛区（省二）、英语六级"
+            },
+            {
+              "tag": "p",
+              "html": "<strong>修读课程：</strong>数据结构、操作系统、计算机网络、数据库、大语言模型智能体理论与实践等（均取得 90+）"
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "html": "<span>实习经历</span>"
+            },
+            {
+              "tag": "div",
+              "class": "job-heading",
+              "html": "<time>2026.08-2026.11</time><strong>华南虎科技有限公司 | AI 应用实习生</strong>"
+            },
+            {
+              "tag": "section",
+              "class": "intern-project",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "project-label",
+                  "html": "<strong>参与项目：</strong>春晓服装工序生成系统"
+                },
+                {
+                  "tag": "p",
+                  "class": "project-description",
+                  "html": "<strong>项目描述：</strong>用 MacBERT 提取服装特征，结合知识图谱与大模型，为相似款式检索和生产工序生成提供依据。<strong>构建包含 2,155 个特征实体的知识图谱，实体链接率达到 98.90%。</strong>"
+                },
+                {
+                  "tag": "p",
+                  "class": "responsibilities",
+                  "html": "<strong>负责工作：</strong>"
+                },
+                {
+                  "tag": "ul",
+                  "children": [
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "html": "<strong>数据处理与知识建图谱建设：</strong><span>针对服装描述不统一、工艺信息难以直接复用的问题，结合规则词表与 MacBERT 模型提取部位、工艺和上下文，整理特征与工序的对应关系，构建包含 </span><strong><span>2,155 个特征实体</span></strong><span>的知识图谱；通过清洗和匹配优化，实体链接率达到 </span><strong><span>98.90%</span></strong>"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "html": "<strong>相似款检索与工序生成：</strong><span>结合 BGE 文本向量、关键词及图像特征检索历史款式，根据相似程度复用整款工序或按部位补充调整。在 </span><strong><span>289 款历史测试集</span></strong><span>上，原系统部件命中率达到 </span><strong><span>98.97%</span></strong><span>，工序缺失率为 </span><strong><span>6.23%</span></strong><span>、冗余率为 </span><strong><span>8.25%</span></strong>"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "html": "<strong>特征遗漏分析与方案改进：</strong><span>针对描述拆分后部分特征丢失的问题，尝试直接将完整特征关联到原始工序，形成可复用的“工序小包”；完成 </span><strong><span>836 款建库和 289 款对照评测</span></strong><span>，分析工序遗漏、冗余及顺序问题。对于文字中未提及的特征，参与图像模型训练探索，尝试识别领型、袖口、压褶等信息，辅助补充描述</span>"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "html": "<strong>客户数据处理工作台：</strong>考虑客户工艺资料的保密需求，参与搭建千问独立工作台，供客户自主导入和管理业务资料；接入 Qwen 提取服装特征、关联工序，支持人工核对修改、保存审核成果和中断后继续处理，并整理交接资料，方便客户及后续同事持续维护"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "section",
+              "class": "intern-project",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "project-label",
+                  "html": "<strong>参与项目：</strong>STEMM 智能机器人小程序"
+                },
+                {
+                  "tag": "p",
+                  "class": "project-description",
+                  "html": "<strong>项目描述：</strong>基于 uni-app 开发的陪伴型机器人配套微信小程序，通过内嵌 H5 播放监控视频。<strong>与后端协同优化直播链路，实测端到端延迟由约 8 秒降至约 3 秒。</strong>"
+                },
+                {
+                  "tag": "p",
+                  "class": "responsibilities",
+                  "html": "<strong>负责工作：</strong>"
+                },
+                {
+                  "tag": "ul",
+                  "children": [
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "text": "协助完成小程序前端功能开发，根据业务需求实现与调整页面交互，并配合后端完成接口联调及数据展示"
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "html": "<span>因微信小程序原生直播组件的类目与资质限制，采用 </span>web-view<strong><span> 内嵌 H5 实现监控视频播放</span></strong><span>，复用原页面设计与业务接口，完成 HTTPS 部署及域名接入；通过分析 HLS 分片时长、下载耗时和播放器缓冲，定位长关键帧间隔与多分片缓冲导致的延迟，协同后端将分片缩短至约 1 秒，并优化前端缓冲与直播同步策略，推动监控链路实测端到端延迟由约 8 秒降至约 3 秒</span>"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "section",
+              "class": "intern-project",
+              "children": [
+                {
+                  "tag": "p",
+                  "class": "project-label",
+                  "html": "<strong>参与项目：</strong>卓越教育博物馆 unity 交互游戏"
+                },
+                {
+                  "tag": "p",
+                  "class": "responsibilities",
+                  "html": "<strong>负责工作：</strong>"
+                },
+                {
+                  "tag": "ul",
+                  "children": [
+                    {
+                      "tag": "li",
+                      "children": [
+                        {
+                          "tag": "p",
+                          "text": "参与广州博物馆互动拍照与证书领取系统的维护和优化，负责排查 Unity 客户端与服务器之间的数据同步、二维码领取及打印异常。通过分析现场 Player.log 日志和业务代码，定位接口响应误判、体验结果关联不准确及远程配置覆盖本机打印开关等问题；完善请求响应处理和失败重试机制，引入单次体验唯一标识与文件隔离，结合动态二维码及服务器领取页面，实现本次照片和证书的准确展示，并修复现场打印配置。完成接口回归测试、功能验证及 Windows 客户端打包交付，最终经现场使用确认修复有效，积累了日志分析、接口联调、故障定位与部署交付的实践经验"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "projects-title",
+              "html": "<span>个人项目</span>"
+            },
+            {
+              "tag": "div",
+              "class": "project-heading circuit-heading",
+              "html": "<time>2025.10-2026.09</time><strong>CircuitMuse｜面向 Arduino 实验教学的 AI 电路调试助手</strong>"
+            },
+            {
+              "tag": "p",
+              "html": "<strong>项目背景：</strong>面向电子信息专业学生的面包板接线与排错场景，开发支持自然语言交互、接线照片识别和 Arduino 代码转电路的调试助手。学生可在画布上核对识别结果、查看故障涉及的引脚，并在修改接线后重新诊断。"
+            },
+            {
+              "tag": "p",
+              "class": "stack",
+              "text": "技术栈：React · TypeScript · JavaScript · AntV X6 · Node.js · Express · OpenAI API · SQLite FTS5"
+            },
+            {
+              "tag": "p",
+              "class": "core-label",
+              "html": "<strong>核心工作：</strong>"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "html": "<strong>Agent 工作流与人工确认</strong>　将 Arduino 代码转电路拆为器件识别和接线推断两步。先根据代码匹配本地元件库，再把用户确认的器件及可用引脚传给模型。候选接线在画布上预览，用户可逐条或成组确认，只有已确认的接线参与后续诊断。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "p",
+          "text": ""
+        }
+      ]
     },
     {
-      "html": "<section>\r\n        <ul>\r\n          <li><strong>LLM 应用架构：</strong>基于 OpenAI API 实现多轮对话与上下文管理，设计 Prompt Template、结构化输出协议及异常处理机制，并实现 Token Streaming\r\n            与 Markdown 实时渲染</li>\r\n          <li><strong>Structured Output：</strong>建立自然语言 → 电路 Schema → 可视化模型的数据转换链路，将 LLM 输出约束为标准化 Circuit JSON，并驱动 AntV\r\n            X6 自动生成电路图</li>\r\n          <li><strong>Deterministic + LLM：</strong>将图拓扑分析与 LLM 推理结合，实现浮空引脚、短路、开路、引脚越界等确定性故障检测，并通过 RAG 获取相关知识生成修复建议</li>\r\n          <li><strong>实时交互：</strong>基于 WebSerial 建立浏览器与硬件设备通信链路，实现元器件参数在线调整、LCD/OLED/点阵屏实时预览及设计参数同步</li>\r\n        </ul>\r\n      </section>\r\n      <section class=\"story\">\r\n        <img class=\"qrcode\" src=\"qrcode\" alt=\"原简历中的项目二维码\" />\r\n        <div class=\"project-heading story-heading\"><time>2026.01-2026.06</time><strong>基于多智能体的互动式剧情生成游戏（Story\r\n            Weaver）</strong></div>\r\n        <p class=\"github\"><strong>GitHub 链接：</strong><a rel=\"noopener noreferrer\" href=\"https://github.com/xiaoxiao189643/StoryWeaver.git\" target=\"_blank\">https://github.com/xiaoxiao189643/StoryWeaver.git</a></p>\r\n        <p class=\"project-description\"><strong>项目背景：</strong>面向 Multi-Agent 的非线性叙事模拟平台，通过多个具备独立人格、目标、情绪和记忆的 Agent\r\n          驱动剧情实时演化，并提供 Agent 状态可视化及剧情调试能力</p>\r\n        <p class=\"stack\">技术栈：LangGraph | LangChain | DeepSeek API | Python | FastAPI | WebSocket | ChromaDB | PostgreSQL\r\n          | React | TypeScript | PixiJS</p>\r\n        <ul>\r\n          <li><strong>Multi-Agent Runtime：</strong>基于 LangGraph 构建多 Agent 推理工作流，将 NPC Agent 抽象为 Observe → Think → Act\r\n            执行链，实现角色自主决策与世界状态交互</li>\r\n          <li><strong>Agent State：</strong>设计统一 Agent State，维护人格、情绪、目标、关系及长期记忆等状态，通过上下文动态注入机制控制 Agent 的认知边界与角色一致性</li>\r\n          <li><strong>Memory / RAG：</strong>基于 ChromaDB 实现角色长期记忆检索，根据当前场景动态召回历史事件，并结合角色身份进行 Context Injection，增强长期剧情连续性\r\n          </li>\r\n          <li><strong>World State：</strong>设计 Intent → Resolution → Command 状态流，将玩家/NPC 的意图解析与世界状态更新解耦，统一 AI\r\n            行为与游戏状态的执行接口</li>\r\n          <li><strong>Event-driven Architecture：</strong>基于 WebSocket + EventBus 构建实时事件通信机制，实现 LLM Token Streaming、Agent\r\n            状态变化、剧情事件及玩家干预的实时同步</li>\r\n        </ul>\r\n      </section>\r\n      <section class=\"skills\">\r\n        <h2 class=\"skills-title\"><span>专业技能</span></h2>\r\n        <h3>Agent 开发:</h3>\r\n        <ul>\r\n          <li>掌握 OpenAI、DeepSeek 等 LLM API 开发，具备 Prompt Engineering、Structured Output、多轮对话、上下文管理、流式输出等 LLM 应用开发经验</li>\r\n          <li>掌握 LangChain、LangGraph，能够设计并实现 Agent Workflow、状态管理、任务编排、工具调用及 Multi-Agent 协作流程</li>\r\n          <li>掌握 RAG 应用开发，具备向量检索、长期记忆、上下文注入及知识隔离等实践经验</li>\r\n        </ul>\r\n        <h3>Agent 系统工程:</h3>\r\n        <ul>\r\n          <li>熟悉 Agent State / Memory / Workflow / Tool / Event 等核心机制，能够将复杂任务拆分为可编排、可观测的 Agent 工作流</li>\r\n          <li>具备 Multi-Agent 系统开发经验，能够处理 Agent 间状态同步、角色约束、上下文隔离及长流程一致性问题</li>\r\n          <li>具备 LLM 输出结构化、异常处理、实时 Token Streaming 及 WebSocket 事件驱动开发经验</li>\r\n        </ul>\r\n        <h3>后端开发:</h3>\r\n        <ul>\r\n          <li>掌握 Python、FastAPI，熟悉 RESTful API 设计及异步服务开发</li>\r\n          <li>熟悉 Node.js、Express，具备前后端接口设计、数据交互及实时通信开发经验</li>\r\n          <li>了解 PostgreSQL、ChromaDB 等关系型数据库与向量数据库</li>\r\n        </ul>\r\n        <h3>前端开发:</h3>\r\n        <ul>\r\n          <li>掌握 React、TypeScript，熟悉 Vite、WebSocket、Axios 等前端工程化及实时交互开发</li>\r\n          <li>熟悉 Vue3、Composition API，具备 AI 应用可视化及复杂交互系统开发经验</li>\r\n          <li>熟悉 Git，具备独立完成 AI 应用前后端开发与联调能力</li>\r\n        </ul>\r\n      </section>"
+      "blocks": [
+        {
+          "tag": "section",
+          "children": [
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "html": "<strong>结构化输出与多轮识别</strong>　基于 OpenAI API 识别面包板接线照片，用 CircuitState 描述器件、引脚和连接网络，并映射为 AntV X6 的节点、端口和连线。按会话合并不同视角的识别结果，对被遮挡的元件保留记录，对模糊孔位返回候选，支持在画布中修正。"
+                },
+                {
+                  "tag": "li",
+                  "html": "<strong>确定性诊断与 MCP 工具</strong>　按面包板孔位的导通关系建图，分别检查电源对地直接导通和经过负载的回路连通性，识别短路、开路、必需引脚浮空及引脚越界。将诊断逻辑封装为 MCP 工具，并通过 HTTP 接口向前端返回命中规则和相关引脚。"
+                },
+                {
+                  "tag": "li",
+                  "html": "<strong>故障案例检索（RAG）</strong>　用板型、器件和故障码构造查询，通过 SQLite FTS5 与 BM25 召回本地案例，再由模型重排。重排失败时回退到规则评分，本地无合格案例时尝试联网检索，最终返回最多 3 条案例及匹配依据。"
+                },
+                {
+                  "tag": "li",
+                  "html": "<strong>元器件可视化交互</strong>　实现 8×8 LED 点阵逐点编辑和多帧动画预览，并基于 Canvas 2D 开发 128×64 OLED 绘图面板，将鼠标和触摸轨迹映射为连续像素笔迹，编辑结果随元件保存。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "class": "story",
+          "children": [
+            {
+              "tag": "fragment",
+              "html": "<img class=\"qrcode\" src=\"qrcode\" alt=\"原简历中的项目二维码\">"
+            },
+            {
+              "tag": "div",
+              "class": "project-heading story-heading",
+              "html": "<time>2026.01-2026.06</time><strong>Story Weaver · 多智能体互动叙事系统</strong>"
+            },
+            {
+              "tag": "p",
+              "class": "github",
+              "html": "<strong>GitHub 链接：</strong><a rel=\"noopener noreferrer\" href=\"https://github.com/xiaoxiao189643/StoryWeaver.git\" target=\"_blank\">https://github.com/xiaoxiao189643/StoryWeaver.git</a>"
+            },
+            {
+              "tag": "p",
+              "class": "project-description",
+              "html": "<strong>项目背景：</strong>开发由多个 NPC 共同推进剧情的互动游戏。每回合，角色根据所处场景、个人目标和近期事件提出行动，由游戏规则裁决，再将结果同步到前端。"
+            },
+            {
+              "tag": "p",
+              "class": "stack",
+              "text": "技术栈：Python · FastAPI · asyncio · WebSocket · React · TypeScript"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "html": "<strong>Multi-Agent Runtime</strong>　设计回合制多角色决策流程，按事件唤醒 NPC，使用 asyncio 并发生成行动意图。为单角色设置 20 秒决策超时，并随剧情推进将每轮发言上限从 2 人逐步放宽至 4 人。"
+                },
+                {
+                  "tag": "li",
+                  "html": "<strong>Agent State</strong>　建模角色的人格、情绪与目标，结合人物关系、近期对话和已知线索构建决策上下文。按剧情阶段向指定角色逐步开放预设秘密，使同一场景中的 NPC 各自掌握不同信息。"
+                },
+                {
+                  "tag": "li",
+                  "html": "<strong>Memory Retrieval</strong>　按角色 ID 保存发言与行动，每轮决策读取近期记忆并检查重复台词。长期记忆按内容去重，支持结合关键词匹配度、事件重要性和距今回合数检索历史事件。"
+                },
+                {
+                  "tag": "li",
+                  "html": "<strong>World State</strong>　设计 Intent → Resolution → Command 执行流程，将玩家和 NPC 的行动意图转换为世界命令，由模拟器执行位置更新、对话和调查等操作。"
+                },
+                {
+                  "tag": "li",
+                  "html": "<strong>Event-Driven Architecture</strong>　通过 EventBus 分发剧情事件，使用 WebSocket 向前端推送角色状态、对话与干预反馈。玩家可向指定 NPC 输入自然语言指令，后端将指令和干预效果纳入当轮决策。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "section",
+          "class": "skills",
+          "children": [
+            {
+              "tag": "h2",
+              "class": "skills-title",
+              "html": "<span>专业技能</span>"
+            },
+            {
+              "tag": "h3",
+              "text": "Agent 开发:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "掌握 OpenAI、DeepSeek 等 LLM API 开发，具备 Prompt Engineering、Structured Output、多轮对话、上下文管理、流式输出等 LLM 应用开发经验"
+                },
+                {
+                  "tag": "li",
+                  "text": "掌握 LangChain、LangGraph，能够设计并实现 Agent Workflow、状态管理、任务编排、工具调用及 Multi-Agent 协作流程"
+                },
+                {
+                  "tag": "li",
+                  "text": "掌握 RAG 应用开发，具备向量检索、长期记忆、上下文注入及知识隔离等实践经验"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "Agent 系统工程:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "熟悉 Agent State / Memory / Workflow / Tool / Event 等核心机制，能够将复杂任务拆分为可编排、可观测的 Agent 工作流"
+                },
+                {
+                  "tag": "li",
+                  "text": "具备 Multi-Agent 系统开发经验，能够处理 Agent 间状态同步、角色约束、上下文隔离及长流程一致性问题"
+                },
+                {
+                  "tag": "li",
+                  "text": "具备 LLM 输出结构化、异常处理、实时 Token Streaming 及 WebSocket 事件驱动开发经验"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "后端开发:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "掌握 Python、FastAPI，熟悉 RESTful API 设计及异步服务开发"
+                },
+                {
+                  "tag": "li",
+                  "text": "熟悉 Node.js、Express，具备前后端接口设计、数据交互及实时通信开发经验"
+                },
+                {
+                  "tag": "li",
+                  "text": "了解 PostgreSQL、ChromaDB 等关系型数据库与向量数据库"
+                }
+              ]
+            },
+            {
+              "tag": "h3",
+              "text": "前端开发:"
+            },
+            {
+              "tag": "ul",
+              "children": [
+                {
+                  "tag": "li",
+                  "text": "掌握 React、TypeScript，熟悉 Vite、WebSocket、Axios 等前端工程化及实时交互开发"
+                },
+                {
+                  "tag": "li",
+                  "text": "熟悉 Vue3、Composition API，具备 AI 应用可视化及复杂交互系统开发经验"
+                },
+                {
+                  "tag": "li",
+                  "text": "熟悉 Git，具备独立完成 AI 应用前后端开发与联调能力"
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import ResumeView from '../components/ResumeView.vue'
-import { publishedResume, validateResume, type ResumeDocument } from '../lib/resume'
+import { publishedResume, structuredSource, validateResume, type ResumeDocument } from '../lib/resume'
 import RichEditor from './RichEditor.vue'
 import { sourceRequest } from './client'
 
@@ -60,7 +60,7 @@ function restoreDraft() {
   recovery.value = null
 }
 function download(document = doc.value) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(document, null, 2) + '\n'], { type: 'application/json' }))
+  const url = URL.createObjectURL(new Blob([JSON.stringify(structuredSource(document), null, 2) + '\n'], { type: 'application/json' }))
   const link = window.document.createElement('a')
   link.href = url; link.download = 'resume-draft.json'; link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
@@ -121,6 +121,7 @@ async function publish() {
         <legend>个人与教育信息</legend>
         <label>姓名<input v-model="doc.profile.name" maxlength="50" /></label>
         <label>年龄<input v-model.number="doc.profile.age" type="number" min="16" max="100" /></label>
+        <label>性别<input v-model="doc.profile.gender" maxlength="20" /></label>
         <label>手机<input v-model="doc.profile.phone" maxlength="50" /></label>
         <label>联系邮箱<input v-model="doc.profile.email" type="email" maxlength="200" /></label>
         <label class="wide">求职意向<input v-model="doc.profile.jobIntention" maxlength="200" /></label>
