@@ -39,9 +39,12 @@
   .design-print .resume-main { padding: 6mm 5mm 0 4mm; }
   .design-print .resume-sidebar { padding: 7mm 5mm; background: transparent; border-left: 1px solid #dce7f5; }
   .design-print .scan-section + .scan-section { margin-top: 6mm; }
-  .design-print .scan-section > h2 { margin-bottom: 3mm; font-size: 11pt; break-after: avoid; }
-  .design-print .scan-section > h2 > small { font-size: 7pt; }
-  .design-print .scan-section > h2 > span { padding-top: 2px; padding-bottom: 2px; }
+  .design-print .scan-section { padding: 0; border-top: 0; }
+  .design-print .scan-section > h2 { flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 3mm; margin: 0 0 3mm; font-size: 11pt; line-height: 1.4; break-inside: avoid; break-after: avoid; }
+  .design-print .scan-section > h2 > small { order: 2; flex: none; margin: 0; font-size: 7pt; line-height: 1.4; white-space: nowrap; }
+  .public-site.design-print .scan-section > h2 > span { flex: 0 0 auto; white-space: nowrap; display: block; padding: 0 0 0 2.5mm; border-left-width: 2pt; line-height: 1.4; }
+  /* Keep the rule beside the heading; only the rule shrinks on A4. */
+  .design-print .scan-section > h2::after { content: ''; order: 1; flex: 1 1 0; min-width: 0; border-top: 1px solid var(--line); }
   .design-print .scan-item-title { font-size: 10pt; line-height: 1.65; }
   .design-print .scan-detail { font-size: 9pt; line-height: 1.6; }
   .design-print .resume-content li { margin: 6px 0; }
